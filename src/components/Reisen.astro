@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+const reisen = (await getCollection("reisen")).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+const platzhalter = [
+  ["Demnächst", "Die nächste Reise", "Wohin es als Nächstes geht, steht hier bald."],
+  ["Archiv", "Frühere Reisen", "Platz für ältere Touren und Erinnerungen."],
+  ["Wunschliste", "Irgendwann einmal", "Orte, die noch auf mich warten."],
+];
+---
+<section id="reisen" class="bg-bg2 py-[clamp(80px,10vw,140px)]">
+  <div class="wrap">
+    <p class="kicker reveal">Reisen</p>
+    <h2 class="h-section reveal">Unterwegs aufgeschrieben.</h2>
+    <p class="lead-text reveal">Reisetagebücher mit Texten, Bildern und allem, was dazugehört – Tag für Tag, so wie es war.</p>
+
+    {reisen.map(({ data }) => (
+      <a href={data.link} class="reveal group mt-14 grid overflow-hidden rounded-[30px] border border-line bg-card no-underline transition duration-200 hover:-translate-y-[3px] hover:shadow-[0_24px_60px_-30px_rgba(60,30,10,.35)] min-[861px]:grid-cols-[7fr_5fr]">
+        <div class="relative min-h-[380px] bg-[linear-gradient(180deg,#2d5fa8_0%,#6a9ad0_46%,#f0b07a_47%,#d9692e_64%,#a8401a_100%)]" aria-hidden="true">
+          <span class="absolute left-[22px] top-[22px] rounded-full bg-white/90 px-[13px] py-[9px] text-[13px] font-bold leading-none tracking-[.02em] text-[#1d1712]">Reisetagebuch</span>
+          <svg viewBox="0 0 700 240" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 h-[62%] w-full">
+            <path d="M0 120 C150 30 260 20 380 110 C470 60 580 50 700 100 L700 240 L0 240Z" fill="#c9481a" />
+            <path d="M0 180 C120 140 260 150 360 200 C470 160 600 170 700 190 L700 240 L0 240Z" fill="#8f3414" />
+            <path d="M0 225 L700 215 L700 240 L0 240Z" fill="#e8d6b8" />
+            <g stroke="#2b1a10" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M210 222 L210 170 M210 188 L190 166 M210 180 L232 158" />
+              <path d="M520 218 L520 178 M520 192 L504 176 M520 186 L538 170" />
+            </g>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-3.5 p-[clamp(28px,4vw,48px)]">
+          <span class="text-[13px] font-bold uppercase leading-none tracking-[.14em] text-dune">{data.zeitraum} · {data.art}</span>
+          <h3 class="m-0 font-serif text-[clamp(34px,4vw,48px)] font-extrabold leading-none tracking-[-.02em]">{data.titel}</h3>
+          <p class="m-0 text-muted">{data.kurz}</p>
+          <div class="my-1.5 flex flex-wrap gap-2.5">
+            {data.kennzahlen.map((k) => <span class="rounded-full bg-bg2 px-3.5 py-2.5 text-sm font-semibold leading-none">{k}</span>)}
+          </div>
+          <span class="mt-auto inline-flex items-center gap-2 font-bold text-dune">Tagebuch öffnen <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></span>
+          {data.passwort && <span class="text-sm text-muted">🔒 Passwortgeschützt – frag mich nach dem Zugang.</span>}
+        </div>
+      </a>
+    ))}
+
+    <div class="mt-5 grid gap-5 min-[861px]:grid-cols-3">
+      {platzhalter.map(([k, t, s]) => (
+        <div class="reveal flex min-h-[200px] flex-col justify-between rounded-3xl border-[1.5px] border-dashed border-line p-[26px] text-muted">
+          <small class="text-xs font-bold uppercase leading-none tracking-[.14em]">{k}</small>
+          <b class="font-serif text-2xl font-semibold leading-[1.2] text-ink">{t}</b>
+          <span>{s}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import hero from "../assets/fotos/hero.jpg";
+---
+<section id="start" class="flex min-h-[min(78svh,760px)] items-center py-[clamp(72px,10vw,130px)]">
+  <div class="wrap grid items-center gap-[clamp(32px,5vw,72px)] min-[901px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div>
+      <p class="kicker mb-[22px]">Willkommen</p>
+      <h1 class="m-0 max-w-[11ch] font-serif font-extrabold leading-[.92] tracking-[-.035em] text-[clamp(56px,8.6vw,132px)]">
+        Ralf <em class="font-medium italic text-dune">Seger</em>
+      </h1>
+      <p class="mt-[30px] max-w-[36ch] text-muted leading-[1.55] text-[clamp(19px,2vw,23px)]">
+        Reisen, Fotos und Geschichten – meine private Ecke im Netz für Familie, Freunde und Weggefährten.
+      </p>
+      <div class="mt-[38px] flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="#reisen">Zu den Reisen <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#ueber-mich">Über mich</a>
+      </div>
+    </div>
+    <Picture
+      src={hero}
+      formats={["avif", "webp"]}
+      widths={[480, 720, 960, 1200]}
+      sizes="(max-width: 900px) 92vw, 460px"
+      alt="Ralf Seger blickt unter blühender Bougainvillea über die Landschaft"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[4/5] w-full rounded-[999px_999px_28px_28px] object-cover shadow-[0_40px_80px_-40px_rgba(80,30,10,.45)]"
+      pictureAttributes={{ class: "block w-full max-w-[460px] min-[901px]:justify-self-end" }}
+    />
+  </div>
+</section>

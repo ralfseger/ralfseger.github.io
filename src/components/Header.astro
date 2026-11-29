@@ -1,0 +1,52 @@
+---
+const links = [
+  { href: "/#ueber-mich", id: "ueber-mich", label: "Über mich" },
+  { href: "/#reisen", id: "reisen", label: "Reisen" },
+  { href: "/#momente", id: "momente", label: "Momente" },
+  { href: "/#kontakt", id: "kontakt", label: "Kontakt" },
+];
+---
+<header id="top" class="sticky top-0 z-20 border-b border-transparent bg-bg/85 backdrop-blur-xl backdrop-saturate-150 transition-colors data-[scrolled]:border-line">
+  <div class="wrap flex h-[72px] items-center justify-between">
+    <a href="/" class="flex items-center gap-3 text-[19px] font-bold leading-none no-underline" aria-label="Ralf Seger – zur Startseite">
+      <span class="grid size-[38px] place-items-center rounded-[11px] bg-dune font-serif text-base font-bold text-white">RS</span>
+      Ralf Seger
+    </a>
+    <button id="menuBtn" class="grid size-11 cursor-pointer place-items-center rounded-xl bg-bg2 text-xl md:hidden" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen">☰</button>
+    <nav id="nav" aria-label="Hauptnavigation" class="absolute inset-x-0 top-[72px] hidden border-b border-line bg-bg data-[open]:block md:static md:block md:border-0 md:bg-transparent">
+      <ul class="m-0 flex list-none flex-col gap-1 px-4 pb-4 pt-2 md:flex-row md:p-0">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} data-sec={l.id} class="block rounded-full px-3.5 py-3.5 text-[17px] font-semibold leading-none text-muted no-underline hover:bg-bg2 hover:text-ink aria-[current=true]:bg-bg2 aria-[current=true]:text-ink md:py-3 md:text-[15px]">{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menuBtn")!;
+  const nav = document.getElementById("nav")!;
+  const top = document.getElementById("top")!;
+  const setOpen = (o: boolean) => {
+    nav.toggleAttribute("data-open", o);
+    btn.setAttribute("aria-expanded", String(o));
+    btn.setAttribute("aria-label", o ? "Menü schließen" : "Menü öffnen");
+  };
+  btn.addEventListener("click", () => setOpen(!nav.hasAttribute("data-open")));
+  nav.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); });
+  const onScroll = () => top.toggleAttribute("data-scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-sec]")];
+  const so = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.dataset.sec === e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }),
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  links.forEach((a) => { const s = document.getElementById(a.dataset.sec!); if (s) so.observe(s); });
+</script>

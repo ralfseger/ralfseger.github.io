@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* ---------- Fonts (self-hosted, no third-party requests) ---------- */
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/pf600.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/pf800.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500; font-display: swap; src: url("/fonts/pf500i.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ss400.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/ss600.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/ss700.woff2") format("woff2"); }
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --c-bg: light-dark(#f6f1ea, #16120f);
+  --c-bg2: light-dark(#efe6da, #1e1915);
+  --c-card: light-dark(#fffdf9, #211b17);
+  --c-ink: light-dark(#1d1712, #f3ece3);
+  --c-muted: light-dark(#6d6158, #b3a79b);
+  --c-line: light-dark(#e2d7c9, #352c25);
+  --c-dune: light-dark(#c9481a, #e0663a);
+  --c-dune-soft: light-dark(#f3dccd, #3a2219);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg2);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-dune: var(--c-dune);
+  --color-dune-soft: var(--c-dune-soft);
+}
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --container-site: 1180px;
+  --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-bg text-ink font-sans antialiased; font-size: 18px; line-height: 1.65; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--c-dune); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+/* ---------- Reusable pieces ---------- */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
+  .kicker { @apply mb-4 font-sans text-[13px] font-bold uppercase leading-none tracking-[.18em] text-dune; }
+  .h-section { @apply mb-5 font-serif font-extrabold leading-[1.02] tracking-[-.025em]; font-size: clamp(38px, 5.4vw, 66px); }
+  .lead-text { @apply m-0 max-w-[56ch] text-muted; font-size: clamp(18px, 1.6vw, 21px); }
+  .btn { @apply inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-line bg-card px-6 text-base font-bold leading-none no-underline transition-transform duration-150 hover:-translate-y-px; }
+  .btn-primary { @apply border-ink bg-ink text-bg; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out-soft), transform .7s var(--ease-out-soft); }
+  .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+}

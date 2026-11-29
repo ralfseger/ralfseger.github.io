@@ -1,0 +1,18 @@
+---
+const items = [
+  ["24", "Tage Namibia"],
+  ["5.680 km", "auf eigener Achse"],
+  ["24", "Tierarten gesehen"],
+  ["1", "Ballonfahrt über die Namib"],
+];
+---
+<div class="border-y border-line py-[22px]">
+  <dl class="wrap my-0 flex flex-wrap justify-between gap-x-10 gap-y-3.5">
+    {items.map(([wert, text]) => (
+      <div class="flex flex-col-reverse">
+        <dt class="text-sm text-muted">{text}</dt>
+        <dd class="m-0 font-serif text-[clamp(26px,3vw,34px)] font-semibold leading-[1.1]">{wert}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

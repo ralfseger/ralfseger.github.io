@@ -1,0 +1,33 @@
+---
+import { Picture } from "astro:assets";
+import abendlicht from "../assets/fotos/abendlicht.jpg";
+
+/* Kacheln: photo = Bild vorhanden, sonst farbiger Platzhalter */
+const kacheln = [
+  { label: "Abendlicht, Mai 2025", bild: abendlicht, alt: "Ralf Seger an einer Steinmauer unter Bougainvillea im Abendlicht", span: "col-span-2 row-span-3 md:col-span-4 md:row-span-4" },
+  { label: "Weite", farbe: "from-[#27486e] to-[#6f9ccc]", span: "md:col-span-8 md:row-span-2" },
+  { label: "Natur", farbe: "from-[#5c6b3a] to-[#a7b26e]", span: "md:col-span-4 md:row-span-2" },
+  { label: "Unterwegs", farbe: "from-[#3b2a20] to-[#8a6040]", span: "md:col-span-4 md:row-span-2" },
+  { label: "Sternenhimmel", farbe: "from-[#1c2541] to-[#5b6fa8]", span: "md:col-span-6 md:row-span-2" },
+  { label: "Dünen", farbe: "from-[#a8401a] to-[#e3b37a]", span: "md:col-span-6 md:row-span-2" },
+];
+---
+<section id="momente" class="bg-bg2 py-[clamp(80px,10vw,140px)]">
+  <div class="wrap">
+    <p class="kicker reveal">Momente</p>
+    <h2 class="h-section reveal">Bilder, die bleiben.</h2>
+    <p class="lead-text reveal">Eine kleine Auswahl meiner Lieblingsaufnahmen – von Sonnenaufgängen über der Wüste bis zu Begegnungen mit Elefanten.</p>
+    <ul class="reveal mt-14 grid list-none auto-rows-[150px] grid-cols-2 gap-3.5 p-0 md:auto-rows-[120px] md:grid-cols-12">
+      {kacheln.map((k) => (
+        <li class:list={["relative flex items-end overflow-hidden rounded-[20px] p-4 text-[15px] font-semibold leading-[1.2] text-white", k.span, !k.bild && ["bg-linear-135", k.farbe]]}>
+          {k.bild && (
+            <Picture src={k.bild} formats={["avif", "webp"]} widths={[400, 600, 900]} sizes="(max-width: 760px) 92vw, 390px" alt={k.alt}
+              class="absolute inset-0 size-full object-cover" pictureAttributes={{ class: "contents" }} />
+          )}
+          <span class="relative rounded-full bg-black/30 px-[11px] py-[7px] backdrop-blur-md">{k.label}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-[18px] text-[15px] text-muted">Weitere Fotos folgen in Kürze.</p>
+  </div>
+</section>

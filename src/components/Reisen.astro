@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
 const reisen = (await getCollection("reisen")).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const platzhalter = [
   ["Demnächst", "Die nächste Reise", "Wohin es als Nächstes geht, steht hier bald."],
@@ -15,9 +16,14 @@ const platzhalter = [
 
     {reisen.map(({ data }) => (
       <a href={data.link} class="reveal group mt-14 grid overflow-hidden rounded-[30px] border border-line bg-card no-underline transition duration-200 hover:-translate-y-[3px] hover:shadow-[0_24px_60px_-30px_rgba(60,30,10,.35)] min-[861px]:grid-cols-[7fr_5fr]">
-        <div class="relative min-h-[380px] bg-[linear-gradient(180deg,#2d5fa8_0%,#6a9ad0_46%,#f0b07a_47%,#d9692e_64%,#a8401a_100%)]" aria-hidden="true">
-          <span class="absolute left-[22px] top-[22px] rounded-full bg-white/90 px-[13px] py-[9px] text-[13px] font-bold leading-none tracking-[.02em] text-[#1d1712]">Reisetagebuch</span>
-          <svg viewBox="0 0 700 240" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 h-[62%] w-full">
+        <div class="relative min-h-[380px] overflow-hidden bg-[#a8401a]">
+          {data.bild ? (
+            <Picture src={data.bild} formats={["avif", "webp"]} widths={[600, 900, 1300]} sizes="(max-width: 860px) 92vw, 680px"
+              alt={data.bildAlt ?? data.titel} class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              pictureAttributes={{ class: "contents" }} />
+          ) : (
+            <div class="absolute inset-0 bg-[linear-gradient(180deg,#2d5fa8_0%,#6a9ad0_46%,#f0b07a_47%,#d9692e_64%,#a8401a_100%)]" aria-hidden="true">
+<svg viewBox="0 0 700 240" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 h-[62%] w-full">
             <path d="M0 120 C150 30 260 20 380 110 C470 60 580 50 700 100 L700 240 L0 240Z" fill="#c9481a" />
             <path d="M0 180 C120 140 260 150 360 200 C470 160 600 170 700 190 L700 240 L0 240Z" fill="#8f3414" />
             <path d="M0 225 L700 215 L700 240 L0 240Z" fill="#e8d6b8" />
@@ -26,6 +32,9 @@ const platzhalter = [
               <path d="M520 218 L520 178 M520 192 L504 176 M520 186 L538 170" />
             </g>
           </svg>
+            </div>
+          )}
+          <span class="absolute left-[22px] top-[22px] rounded-full bg-white/90 px-[13px] py-[9px] text-[13px] font-bold leading-none tracking-[.02em] text-[#1d1712]">Reisetagebuch</span>
         </div>
         <div class="flex flex-col gap-3.5 p-[clamp(28px,4vw,48px)]">
           <span class="text-[13px] font-bold uppercase leading-none tracking-[.14em] text-dune">{data.zeitraum} · {data.art}</span>

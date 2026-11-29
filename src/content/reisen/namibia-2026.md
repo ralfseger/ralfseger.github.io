@@ -7,4 +7,6 @@ kennzahlen: ["24 Tage", "5.680 km", "130 Fotos"]
 link: https://rsgermay-eng.github.io/namibia-2026/
 passwort: true
 reihenfolge: 1
+bild: ../../assets/fotos/deadvlei.jpg
+bildAlt: Abgestorbene Kameldornbäume im Deadvlei vor roten Dünen
 ---
